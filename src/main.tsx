@@ -6,6 +6,7 @@ import './styles.css'
 
 const linkIds = ['sobre', 'servicos', 'projetos', 'experiencia', 'contato']
 const serviceIcons = [MonitorSmartphone, Code2, Layers3, Zap]
+const assetUrl = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '')
 
 function initialLanguage(): Language {
   try { return localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'pt' }
@@ -77,7 +78,7 @@ function App() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <img className="hero-portrait" src="/images/leonardo-cutout.png" alt="" />
+          <img className="hero-portrait" src={assetUrl('images/leonardo-cutout.png')} alt="" />
         </div>
       </div>
       <a href="#sobre" className="scroll-cue" aria-label={t.scroll}><ArrowDown size={17}/></a>
@@ -88,7 +89,7 @@ function App() {
           <div className="eyebrow"><span className="line"/> {t.aboutLabel}</div>
           <h2>{t.aboutTitle} {profile.name}.</h2>
           <p>{profile.about}</p>
-          <a className="button secondary cv-button" href={t.cvFile} download><Download size={17}/> {t.download}</a>
+          <a className="button secondary cv-button" href={assetUrl(t.cvFile)} download><Download size={17}/> {t.download}</a>
         </div>
         <aside className="about-panel">
           <div className="panel-icon"><Code2 size={24}/></div>
